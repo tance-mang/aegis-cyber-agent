@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "tone": "professional-natural",
+  "avoid": ["夸大宣传", "无依据的测试成绩", "将路线图写成已实现能力"],
+  "preserve_manual_sections": true,
+  "protected_sections": [],
+  "style_source": "https://github.com/tance-mang/secunpack-skills",
+  "style_extracted_on": "2026-11-30",
+  "style_scope": "本仓库：中英文品牌名、简短定位、明确状态、表格能力说明、真实测试记录",
+  "readme_order": ["定位", "快速上手", "能力", "示例", "测试", "更新", "贡献", "许可证"]
+}
