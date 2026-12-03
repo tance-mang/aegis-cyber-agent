@@ -1,0 +1,596 @@
+{
+  "provider": "mock",
+  "total": 9,
+  "solved": 9,
+  "failed_or_unsolved": 0,
+  "valid_flags": 9,
+  "average_steps": 2.6666666666666665,
+  "tool_errors": 0,
+  "elapsed_time": 0.5329280000000001,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "blocked": 0,
+  "timeouts": 0,
+  "artifact_dir": "<repo>\\runs\\benchmark-203b7806d440",
+  "results": [
+    {
+      "task_id": "crypto-a02ef467",
+      "status": "solved",
+      "result": "flag{16909703af9c7cbab2e8c363ffac41b1}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "decode",
+          "data": "flag{16909703af9c7cbab2e8c363ffac41b1}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3sxNjkwOTcwM2FmOWM3Y2JhYjJlOGMzNjNmZmFjNDFiMX0=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{16909703af9c7cbab2e8c363ffac41b1}"
+          }
+        }
+      ],
+      "elapsed_time": 0.034083,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-a02ef467-9e7899750d2a\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-a02ef467-9e7899750d2a\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-a02ef467-9e7899750d2a\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-a02ef467-9e7899750d2a\\checkpoint.json"
+      },
+      "domains": [
+        "crypto"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "web-863caf9f",
+      "status": "solved",
+      "result": "flag{c65b5b110663162d554493ac8d7fcc17}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "http_get",
+          "data": {
+            "status": 200,
+            "body": "<p>Evidence: flag{c65b5b110663162d554493ac8d7fcc17}</p>"
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "http_get",
+          "arguments": {
+            "url": "http://127.0.0.1:13969/challenge"
+          },
+          "observation": {
+            "ok": true,
+            "data": {
+              "status": 200,
+              "body": "<p>Evidence: flag{c65b5b110663162d554493ac8d7fcc17}</p>"
+            }
+          }
+        }
+      ],
+      "elapsed_time": 0.030637,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-863caf9f-2de6a67995e7\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-863caf9f-2de6a67995e7\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-863caf9f-2de6a67995e7\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-863caf9f-2de6a67995e7\\checkpoint.json"
+      },
+      "domains": [
+        "web"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "forensics-7b2c2785",
+      "status": "solved",
+      "result": "flag{680c6977d7c804efd19e8fa73a4626bf}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "file_read",
+          "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0=\r\nINFO end\r\n"
+        },
+        {
+          "step": 2,
+          "source": "extract",
+          "data": [
+            "ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0="
+          ]
+        },
+        {
+          "step": 3,
+          "source": "decode",
+          "data": "flag{680c6977d7c804efd19e8fa73a4626bf}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "file_read",
+          "arguments": {
+            "path": "event.log"
+          },
+          "observation": {
+            "ok": true,
+            "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0=\r\nINFO end\r\n"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "extract",
+          "arguments": {
+            "text": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0=\r\nINFO end\r\n",
+            "kind": "payload"
+          },
+          "observation": {
+            "ok": true,
+            "data": [
+              "ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0="
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3s2ODBjNjk3N2Q3YzgwNGVmZDE5ZThmYTczYTQ2MjZiZn0=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{680c6977d7c804efd19e8fa73a4626bf}"
+          }
+        }
+      ],
+      "elapsed_time": 0.069123,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 4,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-7b2c2785-593688626751\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-7b2c2785-593688626751\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-7b2c2785-593688626751\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-7b2c2785-593688626751\\checkpoint.json"
+      },
+      "domains": [
+        "forensics",
+        "crypto"
+      ],
+      "steps": 4
+    },
+    {
+      "task_id": "crypto-bd8c6317",
+      "status": "solved",
+      "result": "flag{59269142000d2bccb85338cf1a82947b}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "decode",
+          "data": "flag{59269142000d2bccb85338cf1a82947b}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3s1OTI2OTE0MjAwMGQyYmNjYjg1MzM4Y2YxYTgyOTQ3Yn0=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{59269142000d2bccb85338cf1a82947b}"
+          }
+        }
+      ],
+      "elapsed_time": 0.02872,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-bd8c6317-74930ad03c69\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-bd8c6317-74930ad03c69\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-bd8c6317-74930ad03c69\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-bd8c6317-74930ad03c69\\checkpoint.json"
+      },
+      "domains": [
+        "crypto"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "web-55824e53",
+      "status": "solved",
+      "result": "flag{e8fb34ee82ec6761c9fc7a2d6640e2e1}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "http_get",
+          "data": {
+            "status": 200,
+            "body": "<p>Evidence: flag{e8fb34ee82ec6761c9fc7a2d6640e2e1}</p>"
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "http_get",
+          "arguments": {
+            "url": "http://127.0.0.1:13971/challenge"
+          },
+          "observation": {
+            "ok": true,
+            "data": {
+              "status": 200,
+              "body": "<p>Evidence: flag{e8fb34ee82ec6761c9fc7a2d6640e2e1}</p>"
+            }
+          }
+        }
+      ],
+      "elapsed_time": 0.181362,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-55824e53-6b67d88e98d3\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-55824e53-6b67d88e98d3\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-55824e53-6b67d88e98d3\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-55824e53-6b67d88e98d3\\checkpoint.json"
+      },
+      "domains": [
+        "web"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "forensics-a5fe296c",
+      "status": "solved",
+      "result": "flag{ba563763147e19c63719d583d5506cc7}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "file_read",
+          "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30=\r\nINFO end\r\n"
+        },
+        {
+          "step": 2,
+          "source": "extract",
+          "data": [
+            "ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30="
+          ]
+        },
+        {
+          "step": 3,
+          "source": "decode",
+          "data": "flag{ba563763147e19c63719d583d5506cc7}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "file_read",
+          "arguments": {
+            "path": "event.log"
+          },
+          "observation": {
+            "ok": true,
+            "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30=\r\nINFO end\r\n"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "extract",
+          "arguments": {
+            "text": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30=\r\nINFO end\r\n",
+            "kind": "payload"
+          },
+          "observation": {
+            "ok": true,
+            "data": [
+              "ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30="
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3tiYTU2Mzc2MzE0N2UxOWM2MzcxOWQ1ODNkNTUwNmNjN30=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{ba563763147e19c63719d583d5506cc7}"
+          }
+        }
+      ],
+      "elapsed_time": 0.066017,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 4,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-a5fe296c-22281d7ef0ab\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-a5fe296c-22281d7ef0ab\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-a5fe296c-22281d7ef0ab\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-a5fe296c-22281d7ef0ab\\checkpoint.json"
+      },
+      "domains": [
+        "forensics",
+        "crypto"
+      ],
+      "steps": 4
+    },
+    {
+      "task_id": "crypto-dba48a92",
+      "status": "solved",
+      "result": "flag{140d53d9998b11c2d32fa6839ba12bfc}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "decode",
+          "data": "flag{140d53d9998b11c2d32fa6839ba12bfc}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3sxNDBkNTNkOTk5OGIxMWMyZDMyZmE2ODM5YmExMmJmY30=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{140d53d9998b11c2d32fa6839ba12bfc}"
+          }
+        }
+      ],
+      "elapsed_time": 0.02802,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-dba48a92-067dd53d9d86\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-dba48a92-067dd53d9d86\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-dba48a92-067dd53d9d86\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\crypto-dba48a92-067dd53d9d86\\checkpoint.json"
+      },
+      "domains": [
+        "crypto"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "web-4bdcb155",
+      "status": "solved",
+      "result": "flag{ef09ad8d3c2288f5b1a10a514c6db05e}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "http_get",
+          "data": {
+            "status": 200,
+            "body": "<p>Evidence: flag{ef09ad8d3c2288f5b1a10a514c6db05e}</p>"
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "http_get",
+          "arguments": {
+            "url": "http://127.0.0.1:13486/challenge"
+          },
+          "observation": {
+            "ok": true,
+            "data": {
+              "status": 200,
+              "body": "<p>Evidence: flag{ef09ad8d3c2288f5b1a10a514c6db05e}</p>"
+            }
+          }
+        }
+      ],
+      "elapsed_time": 0.029893,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 2,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-4bdcb155-235799f20f36\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-4bdcb155-235799f20f36\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-4bdcb155-235799f20f36\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\web-4bdcb155-235799f20f36\\checkpoint.json"
+      },
+      "domains": [
+        "web"
+      ],
+      "steps": 2
+    },
+    {
+      "task_id": "forensics-75348c6c",
+      "status": "solved",
+      "result": "flag{70d10694d6d5a35908519c4d00443081}",
+      "evidence": [
+        {
+          "step": 1,
+          "source": "file_read",
+          "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0=\r\nINFO end\r\n"
+        },
+        {
+          "step": 2,
+          "source": "extract",
+          "data": [
+            "ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0="
+          ]
+        },
+        {
+          "step": 3,
+          "source": "decode",
+          "data": "flag{70d10694d6d5a35908519c4d00443081}"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "file_read",
+          "arguments": {
+            "path": "event.log"
+          },
+          "observation": {
+            "ok": true,
+            "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0=\r\nINFO end\r\n"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "extract",
+          "arguments": {
+            "text": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0=\r\nINFO end\r\n",
+            "kind": "payload"
+          },
+          "observation": {
+            "ok": true,
+            "data": [
+              "ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0="
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "decode",
+          "arguments": {
+            "text": "ZmxhZ3s3MGQxMDY5NGQ2ZDVhMzU5MDg1MTljNGQwMDQ0MzA4MX0=",
+            "encoding": "base64"
+          },
+          "observation": {
+            "ok": true,
+            "data": "flag{70d10694d6d5a35908519c4d00443081}"
+          }
+        }
+      ],
+      "elapsed_time": 0.065073,
+      "model_usage": {
+        "provider": "mock",
+        "model": "deterministic-v1",
+        "calls": 4,
+        "tokens": 0,
+        "budget_tokens": 0,
+        "estimated": false,
+        "cost_usd": 0.0,
+        "cost_upper_estimate_usd": 0.0,
+        "reported_model": "deterministic-v1"
+      },
+      "verification_status": "passed",
+      "errors": [],
+      "artifact_paths": {
+        "result.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-75348c6c-daa08daa4438\\result.json",
+        "report.md": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-75348c6c-daa08daa4438\\report.md",
+        "trace.jsonl": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-75348c6c-daa08daa4438\\trace.jsonl",
+        "checkpoint.json": "<repo>\\runs\\benchmark-203b7806d440\\results\\forensics-75348c6c-daa08daa4438\\checkpoint.json"
+      },
+      "domains": [
+        "forensics",
+        "crypto"
+      ],
+      "steps": 4
+    }
+  ]
+}

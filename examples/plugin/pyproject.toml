@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-example-domain"
+version = "0.1.0"
+dependencies = ["aegis-cyber-agent>=0.1.0"]
+
+[project.entry-points."aegis_cyber_agent.domains"]
+training = "training_domain:create_plugin"
+
+[tool.setuptools]
+py-modules = ["training_domain"]

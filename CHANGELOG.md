@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- V0.1 Python 包、CLI、Python API 和 Task/Result JSON Schema。
+- 具有权限预算、失败反馈、取消、超时、独立验证与检查点恢复的执行循环。
+- Crypto/Web/Forensics、有限只读工具、Mock 与 OpenAI-compatible Provider。
+- 随机本地评测、可安装插件示例、运行报告、脱敏和跨平台 CI 配置。
+- 实施审计、交付对照及真实测试记录；真实 LLM 仍因缺少配置未测。
+
 ### Changed
 
 - 2026-12-03：AegisForge 更名为 Aegis Cyber Agent，仓库名改为 aegis-cyber-agent；保留原仓库提交历史。

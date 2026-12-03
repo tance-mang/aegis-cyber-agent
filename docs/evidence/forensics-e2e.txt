@@ -1,0 +1,88 @@
+{
+  "task_id": "forensics-demo",
+  "status": "solved",
+  "result": "flag{d63ad6aef5ba2baa4a850cc85e666985}",
+  "evidence": [
+    {
+      "step": 1,
+      "source": "file_read",
+      "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0=\r\nINFO end\r\n"
+    },
+    {
+      "step": 2,
+      "source": "extract",
+      "data": [
+        "ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0="
+      ]
+    },
+    {
+      "step": 3,
+      "source": "decode",
+      "data": "flag{d63ad6aef5ba2baa4a850cc85e666985}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "file_read",
+      "arguments": {
+        "path": "event.log"
+      },
+      "observation": {
+        "ok": true,
+        "data": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0=\r\nINFO end\r\n"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "extract",
+      "arguments": {
+        "text": "INFO start\r\nINFO noise=not-a-flag\r\nINFO recovered payload=ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0=\r\nINFO end\r\n",
+        "kind": "payload"
+      },
+      "observation": {
+        "ok": true,
+        "data": [
+          "ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0="
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "decode",
+      "arguments": {
+        "text": "ZmxhZ3tkNjNhZDZhZWY1YmEyYmFhNGE4NTBjYzg1ZTY2Njk4NX0=",
+        "encoding": "base64"
+      },
+      "observation": {
+        "ok": true,
+        "data": "flag{d63ad6aef5ba2baa4a850cc85e666985}"
+      }
+    }
+  ],
+  "elapsed_time": 0.069274,
+  "model_usage": {
+    "provider": "mock",
+    "model": "deterministic-v1",
+    "calls": 4,
+    "tokens": 0,
+    "budget_tokens": 0,
+    "estimated": false,
+    "cost_usd": 0.0,
+    "cost_upper_estimate_usd": 0.0,
+    "reported_model": "deterministic-v1"
+  },
+  "verification_status": "passed",
+  "errors": [],
+  "artifact_paths": {
+    "result.json": "<repo>\\runs\\forensics-demo-c6c5a42bb720\\result.json",
+    "report.md": "<repo>\\runs\\forensics-demo-c6c5a42bb720\\report.md",
+    "trace.jsonl": "<repo>\\runs\\forensics-demo-c6c5a42bb720\\trace.jsonl",
+    "checkpoint.json": "<repo>\\runs\\forensics-demo-c6c5a42bb720\\checkpoint.json"
+  },
+  "domains": [
+    "forensics",
+    "crypto"
+  ],
+  "steps": 4
+}

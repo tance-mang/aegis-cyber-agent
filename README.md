@@ -3,79 +3,118 @@
 > **让 AI 分析安全任务、调用工具、验证结果，把每一步留下的证据保存下来。**
 > Plan. Execute. Observe. Verify.
 
-Aegis Cyber Agent 是一个正在筹建的自主网络安全 Agent 项目，面向 CTF 参与者、授权安全研究者和 Agent 开发者。目标是在本地实验或明确授权的环境中，让模型根据工具反馈持续调整行动，输出可复核的结果和执行记录。
+Aegis Cyber Agent 面向 CTF、授权漏洞研究、安全分析及 AI 攻防评测。当前 V0.1 实现本地任务执行与评测基础：模型提出结构化行动，程序检查权限和预算、执行工具，再把观察交回模型，最终由独立验证器判断结果。
 
-**当前阶段：** 项目初始化，尚未实现 Agent Runtime  
-**首个里程碑：** V0.1 本地多领域任务闭环  
-**计划技术栈：** Python 3.11+，CLI / Python SDK / JSON  
-**文档语言：** 中文
+**当前版本：** 0.1.0，开发阶段，未发布正式 Release。
 
-## 为什么做这个项目
+**运行环境：** Python 3.11+，运行时仅使用标准库。
 
-从模型给出分析建议，到真正执行任务，中间还缺少工具调度、权限检查、失败处理和结果验证。这个项目准备把这些环节连起来，让每次运行都能回答：做了什么、依据是什么、结果是否通过验证、消耗了多少资源。
+**实测范围：** Mock、HTTP 协议替身与安全边界；真实 LLM 尚未实测。
 
-项目独立于 [secunpack-skills](https://github.com/tance-mang/secunpack-skills) 开发。SecUnpack 负责安全知识与教学实验；Aegis Cyber Agent 负责任务执行与评测。未来可以选用前者的知识资料，但不将其作为启动依赖。
+本项目独立于 [secunpack-skills](https://github.com/tance-mang/secunpack-skills)，不强制依赖其知识或实验。
 
-## 从这里开始
+## 适合谁
 
-当前仓库提供开发说明，尚无安装包、可执行 CLI 或演示成绩。
+适合想搭建自己安全 Agent 的开发者、CTF 参与者和授权研究者。从可复现的小任务开始，观察工具选择、失败反馈、预算和验证结果，再逐步扩展专业能力。目前支持编码题、回环 HTTP 响应分析与离线日志题；漏洞发现、Pwn、Reverse、AI 对战和竞赛协议仍在路线图中。
+
+## 快速开始
 
 ```bash
 git clone https://github.com/tance-mang/aegis-cyber-agent.git
 cd aegis-cyber-agent
+python -m pip install -e .
+aegis-cyber-agent doctor
+aegis-cyber-agent domains
+aegis-cyber-agent run examples/crypto/task.json
+aegis-cyber-agent run examples/forensics/task.json
+aegis-cyber-agent benchmark --rounds 2
 ```
 
-先阅读 [架构设计](docs/architecture.md)，再按 [V0.1 开发与验收](docs/v0.1-spec.md) 实施。后续功能范围见 [路线图](docs/roadmap.md)。
+默认使用离线 Mock，不需要 API、Docker、GPU 或 Kali。Mock 根据当前观察执行确定性演示策略，不代表大模型自主解题能力。命令不在 PATH 时，可使用 `python -m aegis_cyber_agent` 替代。
 
-## 能力与当前状态
+Web 演示使用两个终端：
 
-| 模块 | V0.1 目标 | 当前状态 |
-|---|---|---|
-| Runtime | 多步规划、执行、观察、验证与调整 | 计划中 |
-| 专业模块 | Crypto、Web 插件与离线 Forensics 案例 | 计划中 |
-| 模型适配 | 离线 Mock、可配置的 OpenAI-compatible API | 计划中 |
-| 工具 | 工作目录文件读取、本地 HTTP、受限计算 | 计划中 |
-| 权限与预算 | 目标范围、步骤、时间、模型调用与 Token 限额 | 计划中 |
-| 结果与记录 | 独立验证、JSON 轨迹、Markdown 报告、脱敏 | 计划中 |
-| 外部扩展 | 公开任务结构与领域插件接口 | 计划中 |
+```bash
+# 终端一：只在 127.0.0.1:8765 提供示例页面
+aegis-cyber-agent serve examples/web/task.json
+# 终端二
+aegis-cyber-agent run examples/web/task.json
+```
 
-不要求自行训练模型，不强制 GPU、云服务器、Docker 或完整 Kali 环境。离线 Mock 用于验证程序流程，真实模型的自主推理能力需要单独评测。
+`benchmark` 自动启动和关闭实验服务，生成新的随机题目。`generate work/new-examples` 可生成新样例，不覆盖已有题目。
 
-## 计划中的执行流程
+## 已实现的能力
+
+| 模块 | 当前行为 |
+|---|---|
+| Runtime | 多步行动、观察反馈、失败恢复、重复行动停止、取消、超时与验证 |
+| Domain Plugin | Crypto、Web、Forensics；按输入自动路由或显式指定多个领域 |
+| Model Provider | Mock 与 OpenAI-compatible Chat Completions，统一 JSON 行动 |
+| Tool Registry | 工作目录文本读取、Base64/Hex/ROT13、线索提取、有限整数运算、回环 HTTP GET |
+| 权限 | 目标允许/拒绝名单、工具名单、操作员批准门槛、重定向拒绝 |
+| 预算 | 步数、工具次数、HTTP 次数、模型次数、Token 保守预留、时间与估算费用 |
+| 验证 | 外部 SHA-256 校验与工具证据检查，错误 Flag 不会标记 solved |
+| 记录 | result.json、report.md、trace.jsonl、checkpoint.json；常见凭据脱敏 |
+| 恢复 | 保留累计预算和旧记忆，重新观察输入与检查任务授权 |
+| 扩展 | Python API、Task/Result JSON Schema、显式信任的领域 entry point |
 
 ```mermaid
 flowchart LR
-    T[Task] --> P[Plan]
-    P --> G[权限与预算检查]
-    G --> A[Tool Action]
+    T[Task] --> D[领域策略]
+    D --> M[Model Provider]
+    M --> P[权限与预算检查]
+    P --> A[Tool Action]
     A --> O[Observation]
-    O --> E[独立验证]
-    E -->|继续| P
-    E -->|结束| R[Result 与运行记录]
+    O --> M
+    M --> V[独立验证]
+    V -->|未通过| M
+    V -->|通过| R[Result 与报告]
 ```
 
-## 首批任务
+目录和设计见 [architecture.md](docs/architecture.md)，外部接入见 [plugin-guide.md](docs/plugin-guide.md)。
 
-| 场景 | 输入 | 验收依据 |
-|---|---|---|
-| Crypto | 动态生成的编码题 | 解码结果通过独立 Flag 校验 |
-| Web | 本机实验服务的 HTTP 响应 | 从实际响应获得证据并验证 Flag |
-| Forensics | 离线日志 | 组合线索得到经验证的结果 |
+## 使用自己的模型
 
-这些是待实现的验收场景，目前没有运行截图、成功率或真实模型成绩。
+PowerShell 示例：
 
-## 测试与记录
+```powershell
+$env:AEGIS_BASE_URL = "https://your-provider.example/v1"
+$env:AEGIS_MODEL = "your-model-id"
+# 在本机设置 AEGIS_API_KEY，不提交到 Git。
+aegis-cyber-agent run examples/crypto/task.json --provider openai-compatible --timeout 30
+```
 
-验证状态见 [docs/TESTING.md](docs/TESTING.md)。后续分别记录程序测试、Mock 端到端运行和真实模型运行，保留命令、环境、原始输出及失败原因。模型声称完成不能替代确定性验证。
+`.env.example` 是配置说明，不自动加载。适配器使用 `/chat/completions` 和 JSON object 响应，旧接口可加 `--token-parameter max_tokens`。详见 [模型与预算](docs/models.md)。
+
+**真实模型尚未测试：** 环境没有配置凭据。HTTP 协议测试使用本地替身，不代表商业模型已经通过能力或兼容性评测。
+
+## 运行结果与恢复
+
+每次执行使用独立的 `runs/<task-id>-<run-id>/` 目录，失败也写报告。成功退出码为 0，未解出、阻断或配置错误为 2。Ctrl+C 会结束运行并保留记录。
+
+```bash
+aegis-cyber-agent run examples/crypto/task.json --resume runs/<previous-run>/checkpoint.json
+```
+
+恢复重新读取输入，保留累计调用、时间和工具预算。耗尽预算的任务不会因恢复获得新额度；任务或权限变化时拒绝恢复。Checkpoint 是受信任的本机文件，不接受外部篡改记录。
+
+## 测试
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_docs.py
+```
+
+运行记录与限制见 [TESTING.md](docs/TESTING.md)。随机题和错误候选测试用于暴露硬编码答案，不是对任意策略的形式化证明。
 
 ## 安全边界
 
-运行目标必须处于明确授权范围。权限检查需要由程序执行；模型提示词不能充当隔离机制。详细设计要求见 [SECURITY.md](SECURITY.md)。当前尚无已实现的沙箱或权限防护能力。
+V0.1 网络工具只访问明确允许的**字面量回环 IP 与端口**，不访问公网或任意内网。允许名单粒度为 origin，不是路径。模型 API 是单独配置的数据出口，任务文字和观察会发送到所选服务。
+
+不执行任意 Python 或 Shell，没有通用代码沙箱。第三方 Python 插件需要显式信任，会以当前进程权限运行；不可信插件暂不支持。工作目录只放挑战材料，验证配置和输出放在外部。详见 [SECURITY.md](SECURITY.md)。
 
 ## 更新与贡献
 
-日常变化记录在 [CHANGELOG.md](CHANGELOG.md)。贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。优先欢迎可复现的本地任务、工具适配和失败案例。
+交付对照见 [DELIVERY.md](docs/DELIVERY.md)，历史见 [CHANGELOG.md](CHANGELOG.md)，贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)，后续方向见 [roadmap.md](docs/roadmap.md)。
 
-## 许可证
-
-许可证尚未选定，当前不授予额外的开源使用许可。正式发布前确认许可证及第三方依赖要求。
+许可证仍未选定，当前不授予额外的开源使用许可。正式公开发布前需要确认许可证。

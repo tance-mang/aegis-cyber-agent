@@ -1,0 +1,31 @@
+{
+  "task_id": "forensics-demo",
+  "description": "Find the flag from the supplied local challenge evidence.",
+  "workspace": "workspace",
+  "category": "auto",
+  "allowed_targets": [],
+  "denied_targets": [],
+  "allowed_tools": [
+    "file_read",
+    "decode",
+    "extract",
+    "calculate",
+    "http_get"
+  ],
+  "approval_required": false,
+  "time_limit": 60,
+  "max_steps": 16,
+  "max_tool_calls": 12,
+  "max_requests": 4,
+  "model_budget": {
+    "max_calls": 16,
+    "max_tokens": 32000
+  },
+  "expected_output_type": "flag",
+  "verification_config": {
+    "sha256": "6a3708cecbb93b06a9d2f292befc392c82c5d0d99d233f8947b64f6e258e7d93"
+  },
+  "inputs": {
+    "path": "event.log"
+  }
+}

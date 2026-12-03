@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aegis Cyber Agent Result v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "result",
+    "evidence",
+    "tool_calls",
+    "elapsed_time",
+    "model_usage",
+    "verification_status",
+    "errors",
+    "artifact_paths",
+    "domains",
+    "steps"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "running",
+        "solved",
+        "failed",
+        "inconclusive",
+        "blocked",
+        "timeout",
+        "cancelled"
+      ]
+    },
+    "result": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "elapsed_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "model_usage": {
+      "type": "object"
+    },
+    "verification_status": {
+      "enum": [
+        "not_run",
+        "passed",
+        "rejected"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

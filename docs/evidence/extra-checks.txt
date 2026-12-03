@@ -1,0 +1,3 @@
+JSON Schema Draft 2020-12: both contracts valid; all three example tasks validated.
+Installed entry point training: explicitly loaded and solved; Result Schema validated.
+CLI serve + installed CLI run examples/web/task.json: exit 0, solved, independent verification passed.

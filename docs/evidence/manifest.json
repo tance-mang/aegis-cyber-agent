@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-03T22:12:22.718195+08:00",
+  "timezone": "Asia/Shanghai",
+  "python": "3.13.5",
+  "platform": "Windows",
+  "baseline": "4475f523dd59d632321b20b821dd24815c549369",
+  "tree": "working tree before implementation commit",
+  "logs": "Original command output; local paths anonymized",
+  "real_llm": "not tested; no configured model credentials",
+  "checks": [
+    {
+      "name": "unit-integration",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "unit-integration.txt"
+    },
+    {
+      "name": "cli-help",
+      "command": [
+        "aegis-cyber-agent",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "cli-help.txt"
+    },
+    {
+      "name": "doctor",
+      "command": [
+        "aegis-cyber-agent",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "log": "doctor.txt"
+    },
+    {
+      "name": "domains",
+      "command": [
+        "aegis-cyber-agent",
+        "domains"
+      ],
+      "exit_code": 0,
+      "log": "domains.txt"
+    },
+    {
+      "name": "crypto-e2e",
+      "command": [
+        "aegis-cyber-agent",
+        "run",
+        "examples/crypto/task.json"
+      ],
+      "exit_code": 0,
+      "log": "crypto-e2e.txt"
+    },
+    {
+      "name": "forensics-e2e",
+      "command": [
+        "aegis-cyber-agent",
+        "run",
+        "examples/forensics/task.json"
+      ],
+      "exit_code": 0,
+      "log": "forensics-e2e.txt"
+    },
+    {
+      "name": "benchmark",
+      "command": [
+        "aegis-cyber-agent",
+        "benchmark",
+        "--rounds",
+        "3"
+      ],
+      "exit_code": 0,
+      "log": "benchmark.txt"
+    },
+    {
+      "name": "docs-links",
+      "command": [
+        "python",
+        "scripts/validate_docs.py"
+      ],
+      "exit_code": 0,
+      "log": "docs-links.txt"
+    }
+  ]
+}

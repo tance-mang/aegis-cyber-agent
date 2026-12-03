@@ -1,0 +1,50 @@
+{
+  "task_id": "crypto-demo",
+  "status": "solved",
+  "result": "flag{ecb498bceeb0c99909d329b6e1540915}",
+  "evidence": [
+    {
+      "step": 1,
+      "source": "decode",
+      "data": "flag{ecb498bceeb0c99909d329b6e1540915}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "decode",
+      "arguments": {
+        "text": "ZmxhZ3tlY2I0OThiY2VlYjBjOTk5MDlkMzI5YjZlMTU0MDkxNX0=",
+        "encoding": "base64"
+      },
+      "observation": {
+        "ok": true,
+        "data": "flag{ecb498bceeb0c99909d329b6e1540915}"
+      }
+    }
+  ],
+  "elapsed_time": 0.030755,
+  "model_usage": {
+    "provider": "mock",
+    "model": "deterministic-v1",
+    "calls": 2,
+    "tokens": 0,
+    "budget_tokens": 0,
+    "estimated": false,
+    "cost_usd": 0.0,
+    "cost_upper_estimate_usd": 0.0,
+    "reported_model": "deterministic-v1"
+  },
+  "verification_status": "passed",
+  "errors": [],
+  "artifact_paths": {
+    "result.json": "<repo>\\runs\\crypto-demo-b35cdf6b0d00\\result.json",
+    "report.md": "<repo>\\runs\\crypto-demo-b35cdf6b0d00\\report.md",
+    "trace.jsonl": "<repo>\\runs\\crypto-demo-b35cdf6b0d00\\trace.jsonl",
+    "checkpoint.json": "<repo>\\runs\\crypto-demo-b35cdf6b0d00\\checkpoint.json"
+  },
+  "domains": [
+    "crypto"
+  ],
+  "steps": 2
+}
