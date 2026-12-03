@@ -31,6 +31,14 @@ OpenAI-compatible 测试使用本地 HTTP 服务替身，真实发送请求并�
 
 ## 未验证与限制
 
+## GitHub Actions 验收
+
+实现提交 `9e839107cc65b1ae8181a8de9b4b34cd48a9c78d` 的 [main 分支 CI](https://github.com/tance-mang/aegis-cyber-agent/actions/runs/47125747275) 已完成，Ubuntu/Windows × Python 3.11/3.13 四组任务全部成功。每组执行安装、测试、文档链接检查与两轮随机 benchmark。状态快照见 [github-actions.json](evidence/github-actions.json)。
+
+同一实现从 Git 提交导出的干净目录也已完成 Crypto 示例和 48 项测试（本机 1 项符号链接创建跳过），确认不依赖未提交文件。
+
+## 未验证范围
+
 真实模型端到端因未配置 AEGIS_MODEL/AEGIS_API_KEY 而未运行，无商业模型成功率、实际 Token 或费用结论。未测试任意 CTF 泛化、漏洞发现、对战、非回环网络目标、不可信插件隔离或任意代码执行；这些不属于当前已交付能力。
 
 ## 历史
