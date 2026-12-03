@@ -1,9 +1,9 @@
-# AegisForge · 自主安全工坊
+# Aegis Cyber Agent · 综合型自主网络安全智能体
 
 > **让 AI 分析安全任务、调用工具、验证结果，把每一步留下的证据保存下来。**
 > Plan. Execute. Observe. Verify.
 
-AegisForge 是一个正在筹建的自主网络安全 Agent 项目，面向 CTF 参与者、授权安全研究者和 Agent 开发者。目标是在本地实验或明确授权的环境中，让模型根据工具反馈持续调整行动，输出可复核的结果和执行记录。
+Aegis Cyber Agent 是一个正在筹建的自主网络安全 Agent 项目，面向 CTF 参与者、授权安全研究者和 Agent 开发者。目标是在本地实验或明确授权的环境中，让模型根据工具反馈持续调整行动，输出可复核的结果和执行记录。
 
 **当前阶段：** 项目初始化，尚未实现 Agent Runtime  
 **首个里程碑：** V0.1 本地多领域任务闭环  
@@ -14,15 +14,15 @@ AegisForge 是一个正在筹建的自主网络安全 Agent 项目，面向 CTF 
 
 从模型给出分析建议，到真正执行任务，中间还缺少工具调度、权限检查、失败处理和结果验证。这个项目准备把这些环节连起来，让每次运行都能回答：做了什么、依据是什么、结果是否通过验证、消耗了多少资源。
 
-项目独立于 [secunpack-skills](https://github.com/tance-mang/secunpack-skills) 开发。SecUnpack 负责安全知识与教学实验；AegisForge 负责任务执行与评测。未来可以选用前者的知识资料，但不将其作为启动依赖。
+项目独立于 [secunpack-skills](https://github.com/tance-mang/secunpack-skills) 开发。SecUnpack 负责安全知识与教学实验；Aegis Cyber Agent 负责任务执行与评测。未来可以选用前者的知识资料，但不将其作为启动依赖。
 
 ## 从这里开始
 
 当前仓库提供开发说明，尚无安装包、可执行 CLI 或演示成绩。
 
 ```bash
-git clone https://github.com/tance-mang/aegisforge.git
-cd aegisforge
+git clone https://github.com/tance-mang/aegis-cyber-agent.git
+cd aegis-cyber-agent
 ```
 
 先阅读 [架构设计](docs/architecture.md)，再按 [V0.1 开发与验收](docs/v0.1-spec.md) 实施。后续功能范围见 [路线图](docs/roadmap.md)。
