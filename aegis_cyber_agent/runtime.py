@@ -15,6 +15,7 @@ from .domains import builtin_domains
 from .tools import builtin_tools, ToolContext, PolicyError
 from .models import MockProvider, ModelError, BudgetError, validate_action
 from .recording import Recorder
+from .diagnostics import classify
 
 class Cancelled(Exception):
     pass
@@ -60,17 +61,26 @@ class Agent:
         history = []
         memory = {"completed_steps": [], "verified_facts": [], "rejected_hypotheses": [], "plan": "", "open_questions": [task.description], "failures": []}
         usage = {"provider": self.provider.name, "model": self.provider.model, "calls": 0, "tokens": 0,
-                 "budget_tokens": 0, "estimated": False, "cost_usd": None, "cost_upper_estimate_usd": None}
+                 "budget_tokens": 0, "estimated": False, "unreported_calls": 0, "cost_usd": None, "cost_upper_estimate_usd": None}
         previous_elapsed = 0
         context = ToolContext(task, started + task.time_limit)
         recorder.write("task.json", {**task.public(), "policy": {k: v for k, v in asdict(task).items() if k not in {"verification_config", "inputs", "workspace", "description"}}})
         recorder.event("start", task_id=task.task_id, provider=self.provider.name, model=self.provider.model)
         repeated = Counter()
+        replans = 0
+        prior_tool_calls = 0
+        model_pending = False
+
+        def diagnose(message, code=None):
+            entry = {"step": result.steps, "code": code or classify(message), "message": recorder.clean(message)}
+            result.diagnostics.append(entry)
+            recorder.event("diagnostic", **entry)
 
         def checkpoint():
             recorder.write("checkpoint.json", {"task_fingerprint": task.fingerprint(), "status": result.status,
                 "elapsed_time": previous_elapsed + time.monotonic() - started, "usage": usage, "steps": result.steps,
-                "tool_calls": len(result.tool_calls), "requests": context.requests, "memory": memory,
+                "tool_calls": len(result.tool_calls) + prior_tool_calls, "requests": context.requests, "memory": memory,
+                "replans": replans,
                 "resume_policy": "fresh observations; retain cumulative budget; never replay actions"})
 
         try:
@@ -88,6 +98,7 @@ class Agent:
                 context.requests = saved["requests"]
                 context.deadline -= previous_elapsed
                 prior_tool_calls = saved["tool_calls"]
+                replans = saved.get("replans", 0)
                 # Do not trust stale observations: refresh read-only sources under current policy.
                 memory["previous_run"] = saved["memory"]
                 recorder.event("resume", policy="re-observe environment; cumulative budgets retained")
@@ -120,7 +131,9 @@ class Agent:
                 result.steps += 1
                 checkpoint()  # Reserve before request; failed requests may still be billable.
                 try:
+                    model_pending = True
                     reply = bounded_call(lambda: self.provider.next_action(prompt, min(getattr(self.provider, "timeout", 30), context.deadline - time.monotonic())), context.deadline, cancel)
+                    model_pending = False
                     action = validate_action(reply.action)
                     tokens = reply.usage["tokens"]
                     if type(tokens) is not int or tokens < 0:
@@ -134,10 +147,30 @@ class Agent:
                         usage["cost_upper_estimate_usd"] = usage["budget_tokens"] * price / 1e6
                     transient_failures = 0
                 except ModelError as exc:
+                    model_pending = False
+                    diagnose(str(exc), exc.code)
+                    if exc.usage:
+                        usage["tokens"] += exc.usage["tokens"]
+                        usage["budget_tokens"] += max(0, exc.usage["tokens"] - reservation)
+                        usage["estimated"] |= exc.usage["estimated"]
+                    else:
+                        usage["unreported_calls"] += 1
+                        usage["estimated"] = True
                     recorder.event("model_error", error=str(exc))
                     result.errors.append(str(exc))
                     transient_failures += 1
                     if exc.transient and transient_failures <= 2:
+                        until = time.monotonic() + max(exc.retry_after, 0.1 * transient_failures)
+                        while time.monotonic() < until:
+                            if cancel.wait(min(0.05, max(0, until - time.monotonic()))):
+                                raise Cancelled()
+                            if time.monotonic() >= context.deadline:
+                                raise TimeoutError()
+                        checkpoint()
+                        continue
+                    if exc.code == "response_invalid" and replans < task.max_replans:
+                        replans += 1
+                        history.append({"action": {"type": "invalid_response"}, "observation": {"ok": False, "error": str(exc)}})
                         checkpoint()
                         continue
                     raise
@@ -173,6 +206,8 @@ class Agent:
                         break
                     memory["rejected_hypotheses"].append(candidate)
                     observation = {"ok": False, "error": "candidate rejected by independent verifier"}
+                    diagnose(observation["error"])
+                    replans += 1
                 else:
                     if len(result.tool_calls) + prior_tool_calls >= task.max_tool_calls:
                         raise BudgetError("tool call budget exhausted")
@@ -194,10 +229,16 @@ class Agent:
                         observation = {"ok": False, "error": recorder.clean(f"{type(exc).__name__}: {exc}")}
                         result.errors.append(observation["error"])
                         memory["failures"].append(observation["error"])
+                        diagnose(observation["error"], "tool_arguments" if isinstance(exc, (ValueError, TypeError)) else "tool_execution")
+                        replans += 1
                     call["observation"] = observation
                 recorder.event("observation", step=result.steps, observation=observation)
                 history.append({"action": recorder.clean(action), "observation": observation})
                 checkpoint()
+                if replans >= task.max_replans:
+                    result.status = "inconclusive"
+                    result.errors.append("replanning budget exhausted")
+                    break
             if result.status == "running":
                 result.status = "inconclusive"
                 result.errors.append("step budget exhausted")
@@ -214,11 +255,17 @@ class Agent:
             result.status = "failed"
             result.errors.append(f"{type(exc).__name__}: {exc}")
         result.elapsed_time = round(previous_elapsed + time.monotonic() - started, 6)
+        if model_pending:
+            usage["unreported_calls"] += 1
+            usage["estimated"] = True
         if self.provider.price_per_million is not None:
-            usage["cost_usd"] = usage["tokens"] * self.provider.price_per_million / 1e6
+            usage["cost_usd"] = None if usage["unreported_calls"] else usage["tokens"] * self.provider.price_per_million / 1e6
             usage["cost_upper_estimate_usd"] = usage["budget_tokens"] * self.provider.price_per_million / 1e6
         result.model_usage = usage
         result.errors = recorder.clean(result.errors)
+        for error in result.errors:
+            if not any(error.endswith(item["message"]) for item in result.diagnostics):
+                diagnose(error)
         result.evidence = recorder.clean(result.evidence)
         result.tool_calls = recorder.clean(result.tool_calls)
         recorder.event("finish", status=result.status, verification=result.verification_status)

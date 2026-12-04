@@ -1,0 +1,18 @@
+Processing <repo>
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: aegis-cyber-agent
+  Building wheel for aegis-cyber-agent (pyproject.toml): started
+  Building wheel for aegis-cyber-agent (pyproject.toml): finished with status 'done'
+  Created wheel for aegis-cyber-agent: filename=aegis_cyber_agent-0.1.1-py3-none-any.whl size=30088 sha256=8c0f85297720a1fa487ebb92ce5aa7f2de8726785a27acba045283bbab3d4e73
+  Stored in directory: <home>\AppData\Local\Temp\pip-ephem-wheel-cache-gwn87q5l\wheels\ed\62\29\e5c3279e3b4589961a666931bbe1cd6d55214ecdab6cc4e8e8
+Successfully built aegis-cyber-agent
+Installing collected packages: aegis-cyber-agent
+Successfully installed aegis-cyber-agent-0.1.1
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: <fresh-install>\venv\Scripts\python.exe -m pip install --upgrade pip

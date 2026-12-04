@@ -18,6 +18,12 @@
     "steps"
   ],
   "properties": {
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "task_id": {
       "type": "string"
     },

@@ -22,6 +22,7 @@ class Task:
     max_steps: int = 16
     max_tool_calls: int = 12
     max_requests: int = 4
+    max_replans: int = 3
     model_budget: dict = field(default_factory=lambda: {"max_calls": 16, "max_tokens": 32000})
     expected_output_type: str = "flag"
     verification_config: dict = field(default_factory=dict)
@@ -35,7 +36,7 @@ class Task:
         if not isinstance(self.workspace, str) or not Path(self.workspace).is_dir():
             raise ValueError("workspace must be an existing directory")
         self.workspace = str(Path(self.workspace).resolve())
-        for name in ["max_steps", "max_tool_calls", "max_requests"]:
+        for name in ["max_steps", "max_tool_calls", "max_requests", "max_replans"]:
             value = getattr(self, name)
             if type(value) is not int or not 1 <= value <= 1000:
                 raise ValueError(f"{name} must be an integer in 1..1000")
@@ -96,6 +97,7 @@ class Result:
     artifact_paths: dict = field(default_factory=dict)
     domains: list = field(default_factory=list)
     steps: int = 0
+    diagnostics: list = field(default_factory=list)
 
     def to_dict(self):
         return asdict(self)

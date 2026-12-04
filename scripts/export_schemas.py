@@ -15,7 +15,7 @@ TASK = {
         "category": {"oneOf": [{"type": "string"}, STRINGS]},
         "allowed_targets": STRINGS, "denied_targets": STRINGS, "allowed_tools": STRINGS,
         "approval_required": {"type": "boolean"}, "time_limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 3600},
-        "max_steps": LIMIT, "max_tool_calls": LIMIT, "max_requests": LIMIT,
+        "max_steps": LIMIT, "max_tool_calls": LIMIT, "max_requests": LIMIT, "max_replans": LIMIT,
         "expected_output_type": {"const": "flag"}, "inputs": {"type": "object"},
         "model_budget": {"type": "object", "additionalProperties": False, "properties": {
             "max_calls": {"type": "integer", "minimum": 1}, "max_tokens": {"type": "integer", "minimum": 1},
@@ -29,6 +29,7 @@ RESULT = {
     "type": "object", "additionalProperties": False,
     "required": ["task_id", "status", "result", "evidence", "tool_calls", "elapsed_time", "model_usage", "verification_status", "errors", "artifact_paths", "domains", "steps"],
     "properties": {
+        "diagnostics": {"type": "array", "items": {"type": "object"}},
         "task_id": {"type": "string"}, "status": {"enum": ["pending", "running", "solved", "failed", "inconclusive", "blocked", "timeout", "cancelled"]},
         "result": {"type": ["string", "null"]}, "evidence": {"type": "array", "items": {"type": "object"}},
         "tool_calls": {"type": "array", "items": {"type": "object"}}, "elapsed_time": {"type": "number", "minimum": 0},

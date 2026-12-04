@@ -11,13 +11,21 @@ from .runtime import Agent
 from .models import MockProvider, OpenAICompatibleProvider
 from .domains import builtin_domains
 from .benchmarks import benchmark, make_task, local_server
+from .evaluation import generate_suite, compare_suite
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="aegis-cyber-agent", description="Aegis Cyber Agent — bounded local security tasks")
-    parser.add_argument("--version", action="version", version="0.1.0")
+    parser.add_argument("--version", action="version", version="0.1.1")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Inspect configuration without calling a model")
     sub.add_parser("domains", help="List built-in and discoverable plugins")
+    suite = sub.add_parser("suite", help="Generate an immutable random comparison suite")
+    suite.add_argument("directory")
+    suite.add_argument("--rounds", type=int, default=1)
+    compare = sub.add_parser("compare", help="Evaluate configured providers on exactly the same cases")
+    compare.add_argument("suite")
+    compare.add_argument("--profiles", required=True, help="JSON profile array; credentials are read from environment only")
+    compare.add_argument("--output", default="runs")
     demo = sub.add_parser("generate", help="Generate fresh local challenge examples")
     demo.add_argument("directory")
     serve = sub.add_parser("serve", help="Serve only a generated Web challenge on loopback")
@@ -39,13 +47,19 @@ def build_parser():
         p.add_argument("--timeout", type=float, default=30, help="Model request timeout in seconds")
         p.add_argument("--price-per-million", type=float, help="Conservative maximum of input/output USD rates")
         p.add_argument("--token-parameter", choices=["max_completion_tokens", "max_tokens"], default="max_completion_tokens")
+        p.add_argument("--response-format", choices=["json_object", "text"], default="json_object")
+        p.add_argument("--thinking", choices=["default", "enabled", "disabled"], default="default")
         p.add_argument("--trusted-plugin", action="append", default=[], help="Explicitly trust and load installed Python domain entry point")
     return parser
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "doctor":
+        if args.command == "suite":
+            result = generate_suite(args.directory, args.rounds)
+        elif args.command == "compare":
+            result = compare_suite(args.suite, json.loads(Path(args.profiles).read_text(encoding="utf-8")), args.output)
+        elif args.command == "doctor":
             result = {"python": sys.version.split()[0], "python_supported": sys.version_info >= (3, 11),
                       "mock_ready": True, "arbitrary_code_execution": "disabled",
                       "model_configured": bool(os.getenv("AEGIS_MODEL")),
@@ -72,7 +86,8 @@ def main(argv=None):
         else:
             provider = MockProvider() if args.provider == "mock" else OpenAICompatibleProvider(
                 base_url=args.base_url, model=args.model, max_output_tokens=args.max_output_tokens,
-                price_per_million=args.price_per_million, token_parameter=args.token_parameter, timeout=args.timeout)
+                price_per_million=args.price_per_million, token_parameter=args.token_parameter, timeout=args.timeout,
+                response_format=args.response_format, thinking={"default": None, "enabled": True, "disabled": False}[args.thinking])
             registry = builtin_domains()
             for name in args.trusted_plugin:
                 registry.load(name, trusted=True)
@@ -87,6 +102,8 @@ def main(argv=None):
             return 0 if result["status"] == "solved" else 2
         if args.command == "benchmark":
             return 0 if result["solved"] == result["total"] else 2
+        if args.command == "compare":
+            return 0 if all(p["status"] == "executed" and not p["failures"] for p in result["profiles"].values()) else 2
         return 0
     except KeyboardInterrupt:
         print("Cancelled", file=sys.stderr)

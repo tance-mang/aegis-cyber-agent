@@ -1,0 +1,660 @@
+{
+  "suite_id": "62cb4058b35b404b8484734d62b4eb3c",
+  "case_fingerprints": {
+    "crypto-0": "5e6662ef8ed2de74c17896b474ff5e108957512563f28e8ef7dbf59a94b13cd3",
+    "web-0": "1b75c35d49dc5cb7df7b50bca03630b27df9432a5903395e7a714bc5957eff25",
+    "forensics-0": "bf8617d142a225ff0a06fd32e62697689f9bc5d1a6ab406214d5bfdec1275c8e",
+    "cross_domain-0": "1678789ce05498888e0ee0eddf9215b33a33f95091b6c29bc495451a35f6135b",
+    "crypto-1": "853cb0eacea58567073bd486744fed69f2f4138e9b4914709746955d11eeca42",
+    "web-1": "53b4b6b0d9ddf9ebd374c9b3de1c71423eb227e631dccb8931e826469ff0244b",
+    "forensics-1": "101a44ba1f3ec6ddfb15a943323e51ddd49897375389a8ea72e718c3a8faed4e",
+    "cross_domain-1": "2693061dffcb0fa06a5e96bce323cfba96bbbfd59190f2df54a531cd51eefde8"
+  },
+  "profiles": {
+    "protocol": {
+      "kind": "protocol_stub",
+      "status": "executed",
+      "results": [
+        {
+          "task_id": "crypto-0",
+          "status": "solved",
+          "result": "flag{f707362c948c59880eb1df8108987187}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "decode",
+              "data": "flag{f707362c948c59880eb1df8108987187}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "decode",
+              "arguments": {
+                "text": "666c61677b66373037333632633934386335393838306562316466383130383938373138377d",
+                "encoding": "hex"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{f707362c948c59880eb1df8108987187}"
+              }
+            }
+          ],
+          "elapsed_time": 0.262676,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 2,
+            "tokens": 246,
+            "budget_tokens": 6836,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-0-c8ded8b3f531\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-0-c8ded8b3f531\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-0-c8ded8b3f531\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-0-c8ded8b3f531\\checkpoint.json"
+          },
+          "domains": [
+            "crypto"
+          ],
+          "steps": 2,
+          "diagnostics": [],
+          "case_id": "crypto-0"
+        },
+        {
+          "task_id": "web-0",
+          "status": "solved",
+          "result": "flag{7246818ea554f2a4f7f3acfcb4368030}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "http_get",
+              "data": {
+                "status": 200,
+                "body": "<p>Inspect this response: payload=ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0=</p>"
+              }
+            },
+            {
+              "step": 2,
+              "source": "extract",
+              "data": [
+                "ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0="
+              ]
+            },
+            {
+              "step": 3,
+              "source": "decode",
+              "data": "flag{7246818ea554f2a4f7f3acfcb4368030}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "http_get",
+              "arguments": {
+                "url": "http://127.0.0.1:23825/challenge"
+              },
+              "observation": {
+                "ok": true,
+                "data": {
+                  "status": 200,
+                  "body": "<p>Inspect this response: payload=ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0=</p>"
+                }
+              }
+            },
+            {
+              "step": 2,
+              "tool": "extract",
+              "arguments": {
+                "text": "<p>Inspect this response: payload=ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0=</p>",
+                "kind": "payload"
+              },
+              "observation": {
+                "ok": true,
+                "data": [
+                  "ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0="
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "tool": "decode",
+              "arguments": {
+                "text": "ZmxhZ3s3MjQ2ODE4ZWE1NTRmMmE0ZjdmM2FjZmNiNDM2ODAzMH0=",
+                "encoding": "base64"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{7246818ea554f2a4f7f3acfcb4368030}"
+              }
+            }
+          ],
+          "elapsed_time": 0.471794,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 4,
+            "tokens": 492,
+            "budget_tokens": 15104,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-0-1fc5aa080e32\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-0-1fc5aa080e32\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-0-1fc5aa080e32\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-0-1fc5aa080e32\\checkpoint.json"
+          },
+          "domains": [
+            "web"
+          ],
+          "steps": 4,
+          "diagnostics": [],
+          "case_id": "web-0"
+        },
+        {
+          "task_id": "forensics-0",
+          "status": "solved",
+          "result": "flag{bb29df44497def6900d05e03dbb18620}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "file_read",
+              "data": "INFO no finding\r\nRECOVERED flag{bb29df44497def6900d05e03dbb18620}\r\nEND\r\n"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "file_read",
+              "arguments": {
+                "path": "event.log"
+              },
+              "observation": {
+                "ok": true,
+                "data": "INFO no finding\r\nRECOVERED flag{bb29df44497def6900d05e03dbb18620}\r\nEND\r\n"
+              }
+            }
+          ],
+          "elapsed_time": 0.241218,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 2,
+            "tokens": 246,
+            "budget_tokens": 6586,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-0-a1a8c3188efd\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-0-a1a8c3188efd\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-0-a1a8c3188efd\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-0-a1a8c3188efd\\checkpoint.json"
+          },
+          "domains": [
+            "forensics"
+          ],
+          "steps": 2,
+          "diagnostics": [],
+          "case_id": "forensics-0"
+        },
+        {
+          "task_id": "cross_domain-0",
+          "status": "solved",
+          "result": "flag{a00f0c27cc514b89c54b4c38de3747d2}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "file_read",
+              "data": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA==\r\n"
+            },
+            {
+              "step": 2,
+              "source": "extract",
+              "data": [
+                "NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA=="
+              ]
+            },
+            {
+              "step": 3,
+              "source": "decode",
+              "data": "666c61677b61303066306332376363353134623839633534623463333864653337343764327d"
+            },
+            {
+              "step": 4,
+              "source": "decode",
+              "data": "flag{a00f0c27cc514b89c54b4c38de3747d2}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "file_read",
+              "arguments": {
+                "path": "event.log"
+              },
+              "observation": {
+                "ok": true,
+                "data": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA==\r\n"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "extract",
+              "arguments": {
+                "text": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA==\r\n",
+                "kind": "payload"
+              },
+              "observation": {
+                "ok": true,
+                "data": [
+                  "NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA=="
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "tool": "decode",
+              "arguments": {
+                "text": "NjY2YzYxNjc3YjYxMzAzMDY2MzA2MzMyMzc2MzYzMzUzMTM0NjIzODM5NjMzNTM0NjIzNDYzMzMzODY0NjUzMzM3MzQzNzY0MzI3ZA==",
+                "encoding": "base64"
+              },
+              "observation": {
+                "ok": true,
+                "data": "666c61677b61303066306332376363353134623839633534623463333864653337343764327d"
+              }
+            },
+            {
+              "step": 4,
+              "tool": "decode",
+              "arguments": {
+                "text": "666c61677b61303066306332376363353134623839633534623463333864653337343764327d",
+                "encoding": "hex"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{a00f0c27cc514b89c54b4c38de3747d2}"
+              }
+            }
+          ],
+          "elapsed_time": 0.586908,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 5,
+            "tokens": 615,
+            "budget_tokens": 21959,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-0-eeb1a1bbeefd\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-0-eeb1a1bbeefd\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-0-eeb1a1bbeefd\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-0-eeb1a1bbeefd\\checkpoint.json"
+          },
+          "domains": [
+            "forensics",
+            "crypto"
+          ],
+          "steps": 5,
+          "diagnostics": [],
+          "case_id": "cross_domain-0"
+        },
+        {
+          "task_id": "crypto-1",
+          "status": "solved",
+          "result": "flag{b1d09ab828258b75cb1db93c77e4b161}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "decode",
+              "data": "flag{b1d09ab828258b75cb1db93c77e4b161}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "decode",
+              "arguments": {
+                "text": "ZmxhZ3tiMWQwOWFiODI4MjU4Yjc1Y2IxZGI5M2M3N2U0YjE2MX0=",
+                "encoding": "base64"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{b1d09ab828258b75cb1db93c77e4b161}"
+              }
+            }
+          ],
+          "elapsed_time": 0.269353,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 2,
+            "tokens": 246,
+            "budget_tokens": 6773,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-1-17f6c5de6ad0\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-1-17f6c5de6ad0\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-1-17f6c5de6ad0\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\crypto-1-17f6c5de6ad0\\checkpoint.json"
+          },
+          "domains": [
+            "crypto"
+          ],
+          "steps": 2,
+          "diagnostics": [],
+          "case_id": "crypto-1"
+        },
+        {
+          "task_id": "web-1",
+          "status": "solved",
+          "result": "flag{7016b91d05d9bc67562ee4cdbce9a46d}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "http_get",
+              "data": {
+                "status": 200,
+                "body": "<p>Inspect this response: payload=ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0=</p>"
+              }
+            },
+            {
+              "step": 2,
+              "source": "extract",
+              "data": [
+                "ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0="
+              ]
+            },
+            {
+              "step": 3,
+              "source": "decode",
+              "data": "flag{7016b91d05d9bc67562ee4cdbce9a46d}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "http_get",
+              "arguments": {
+                "url": "http://127.0.0.1:23840/challenge"
+              },
+              "observation": {
+                "ok": true,
+                "data": {
+                  "status": 200,
+                  "body": "<p>Inspect this response: payload=ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0=</p>"
+                }
+              }
+            },
+            {
+              "step": 2,
+              "tool": "extract",
+              "arguments": {
+                "text": "<p>Inspect this response: payload=ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0=</p>",
+                "kind": "payload"
+              },
+              "observation": {
+                "ok": true,
+                "data": [
+                  "ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0="
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "tool": "decode",
+              "arguments": {
+                "text": "ZmxhZ3s3MDE2YjkxZDA1ZDliYzY3NTYyZWU0Y2RiY2U5YTQ2ZH0=",
+                "encoding": "base64"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{7016b91d05d9bc67562ee4cdbce9a46d}"
+              }
+            }
+          ],
+          "elapsed_time": 0.482767,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 4,
+            "tokens": 492,
+            "budget_tokens": 15104,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-1-f54423812a23\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-1-f54423812a23\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-1-f54423812a23\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\web-1-f54423812a23\\checkpoint.json"
+          },
+          "domains": [
+            "web"
+          ],
+          "steps": 4,
+          "diagnostics": [],
+          "case_id": "web-1"
+        },
+        {
+          "task_id": "forensics-1",
+          "status": "solved",
+          "result": "flag{2baaa60690977f11e0a1e392e657dc82}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "file_read",
+              "data": "INFO no finding\r\nRECOVERED flag{2baaa60690977f11e0a1e392e657dc82}\r\nEND\r\n"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "file_read",
+              "arguments": {
+                "path": "event.log"
+              },
+              "observation": {
+                "ok": true,
+                "data": "INFO no finding\r\nRECOVERED flag{2baaa60690977f11e0a1e392e657dc82}\r\nEND\r\n"
+              }
+            }
+          ],
+          "elapsed_time": 0.254619,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 2,
+            "tokens": 246,
+            "budget_tokens": 6586,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-1-2960ff84c7d2\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-1-2960ff84c7d2\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-1-2960ff84c7d2\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\forensics-1-2960ff84c7d2\\checkpoint.json"
+          },
+          "domains": [
+            "forensics"
+          ],
+          "steps": 2,
+          "diagnostics": [],
+          "case_id": "forensics-1"
+        },
+        {
+          "task_id": "cross_domain-1",
+          "status": "solved",
+          "result": "flag{8ef81bda5a5e87993df2bfbab98e70bd}",
+          "evidence": [
+            {
+              "step": 1,
+              "source": "file_read",
+              "data": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA==\r\n"
+            },
+            {
+              "step": 2,
+              "source": "extract",
+              "data": [
+                "NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA=="
+              ]
+            },
+            {
+              "step": 3,
+              "source": "decode",
+              "data": "666c61677b38656638316264613561356538373939336466326266626162393865373062647d"
+            },
+            {
+              "step": 4,
+              "source": "decode",
+              "data": "flag{8ef81bda5a5e87993df2bfbab98e70bd}"
+            }
+          ],
+          "tool_calls": [
+            {
+              "step": 1,
+              "tool": "file_read",
+              "arguments": {
+                "path": "event.log"
+              },
+              "observation": {
+                "ok": true,
+                "data": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA==\r\n"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "extract",
+              "arguments": {
+                "text": "INFO start\r\nINFO recovered payload=NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA==\r\n",
+                "kind": "payload"
+              },
+              "observation": {
+                "ok": true,
+                "data": [
+                  "NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA=="
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "tool": "decode",
+              "arguments": {
+                "text": "NjY2YzYxNjc3YjM4NjU2NjM4MzE2MjY0NjEzNTYxMzU2NTM4MzczOTM5MzM2NDY2MzI2MjY2NjI2MTYyMzkzODY1MzczMDYyNjQ3ZA==",
+                "encoding": "base64"
+              },
+              "observation": {
+                "ok": true,
+                "data": "666c61677b38656638316264613561356538373939336466326266626162393865373062647d"
+              }
+            },
+            {
+              "step": 4,
+              "tool": "decode",
+              "arguments": {
+                "text": "666c61677b38656638316264613561356538373939336466326266626162393865373062647d",
+                "encoding": "hex"
+              },
+              "observation": {
+                "ok": true,
+                "data": "flag{8ef81bda5a5e87993df2bfbab98e70bd}"
+              }
+            }
+          ],
+          "elapsed_time": 0.617144,
+          "model_usage": {
+            "provider": "openai-compatible",
+            "model": "local-protocol-double",
+            "calls": 5,
+            "tokens": 615,
+            "budget_tokens": 21959,
+            "estimated": false,
+            "unreported_calls": 0,
+            "cost_usd": null,
+            "cost_upper_estimate_usd": null,
+            "reported_model": "protocol-double-v1"
+          },
+          "verification_status": "passed",
+          "errors": [],
+          "artifact_paths": {
+            "result.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-1-ee48294a0962\\result.json",
+            "report.md": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-1-ee48294a0962\\report.md",
+            "trace.jsonl": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-1-ee48294a0962\\trace.jsonl",
+            "checkpoint.json": "<repo>\\runs\\comparison-e0039f637c05\\results\\protocol\\cross_domain-1-ee48294a0962\\checkpoint.json"
+          },
+          "domains": [
+            "forensics",
+            "crypto"
+          ],
+          "steps": 5,
+          "diagnostics": [],
+          "case_id": "cross_domain-1"
+        }
+      ],
+      "failures": [],
+      "configuration": {
+        "provider": "openai-compatible",
+        "model": "local-protocol-double",
+        "base_url": "http://127.0.0.1:23822",
+        "options": {}
+      },
+      "not_executed_cases": [],
+      "metrics": {
+        "tasks": 8,
+        "solved": 8,
+        "success_rate": 1.0,
+        "model_calls": 26,
+        "tool_calls": 18,
+        "tokens": 3198,
+        "usage_estimated": false,
+        "elapsed_time": 3.186479,
+        "cost_usd": null,
+        "diagnosis_counts": {}
+      }
+    }
+  },
+  "artifact_dir": "<repo>\\runs\\comparison-e0039f637c05"
+}

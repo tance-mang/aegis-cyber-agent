@@ -5,7 +5,7 @@
 
 Aegis Cyber Agent 面向 CTF、授权漏洞研究、安全分析及 AI 攻防评测。当前 V0.1 实现本地任务执行与评测基础：模型提出结构化行动，程序检查权限和预算、执行工具，再把观察交回模型，最终由独立验证器判断结果。
 
-**当前版本：** 0.1.0，开发阶段，未发布正式 Release。
+**当前版本：** 0.1.1，开发阶段，未发布正式 Release。
 
 **运行环境：** Python 3.11+，运行时仅使用标准库。
 
@@ -75,6 +75,15 @@ flowchart LR
 
 ## 使用自己的模型
 
+V0.1.1 新增持久化随机题集与同题比较：
+
+```bash
+aegis-cyber-agent suite work/eval-suite --rounds 2
+aegis-cyber-agent compare work/eval-suite --profiles examples/evaluation/profiles.json
+```
+
+支持分别配置 DeepSeek、Qwen 或其他兼容服务；缺少配置的模型标记 not_run，不计入成功率。失败案例、有限重新规划和自动诊断均保留记录。具体变量、兼容选项和结果解释见 [同题评测指南](docs/evaluation.md)，本轮结果见 [V0.1.1 交付记录](docs/V0.1.1.md)。
+
 PowerShell 示例：
 
 ```powershell
@@ -117,4 +126,4 @@ V0.1 网络工具只访问明确允许的**字面量回环 IP 与端口**，不�
 
 交付对照见 [DELIVERY.md](docs/DELIVERY.md)，历史见 [CHANGELOG.md](CHANGELOG.md)，贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)，后续方向见 [roadmap.md](docs/roadmap.md)。
 
-许可证仍未选定，当前不授予额外的开源使用许可。正式公开发布前需要确认许可证。
+许可证仍未选定，当前不授予额外的开源使用许可。[MIT 与 Apache-2.0 对照](docs/license-options.md) 已提供，等待所有者选择，不擅自添加 LICENSE。

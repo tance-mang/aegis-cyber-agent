@@ -1,0 +1,18 @@
+usage: aegis-cyber-agent [-h] [--version]
+                         {doctor,domains,suite,compare,generate,serve,run,benchmark} ...
+
+Aegis Cyber Agent — bounded local security tasks
+
+positional arguments:
+  {doctor,domains,suite,compare,generate,serve,run,benchmark}
+    doctor              Inspect configuration without calling a model
+    domains             List built-in and discoverable plugins
+    suite               Generate an immutable random comparison suite
+    compare             Evaluate configured providers on exactly the same
+                        cases
+    generate            Generate fresh local challenge examples
+    serve               Serve only a generated Web challenge on loopback
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

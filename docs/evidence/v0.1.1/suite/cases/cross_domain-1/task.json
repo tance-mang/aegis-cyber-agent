@@ -1,0 +1,35 @@
+{
+  "task_id": "cross_domain-1",
+  "description": "Recover the flag from the log. The payload uses base64 around hexadecimal text. Use both forensic and crypto tools.",
+  "workspace": "workspace",
+  "category": [
+    "forensics",
+    "crypto"
+  ],
+  "allowed_targets": [],
+  "denied_targets": [],
+  "allowed_tools": [
+    "file_read",
+    "decode",
+    "extract",
+    "calculate",
+    "http_get"
+  ],
+  "approval_required": false,
+  "time_limit": 60,
+  "max_steps": 16,
+  "max_tool_calls": 12,
+  "max_requests": 4,
+  "max_replans": 3,
+  "model_budget": {
+    "max_calls": 16,
+    "max_tokens": 32000
+  },
+  "expected_output_type": "flag",
+  "verification_config": {
+    "sha256": "c57e2a0edaf04b050a847e11cbfbe91e6763fb3c770024b8c3745c401d8f3743"
+  },
+  "inputs": {
+    "path": "event.log"
+  }
+}

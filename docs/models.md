@@ -1,5 +1,7 @@
 # 模型配置与预算
 
+V0.1.1 的同题比较、DeepSeek/Qwen 独立变量与 response_format/thinking 选项见 [evaluation.md](evaluation.md)。支持标准文本块、单个 JSON 围栏、缺失总 Token 时汇总输入/输出用量；无效响应与失败诊断会进入运行记录。
+
 Mock 是确定性演示策略。OpenAI-compatible 使用 Chat Completions 的 JSON object 响应，参考 [API 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)。具体供应商兼容性仍需实测。
 
 | 配置 | 来源 |

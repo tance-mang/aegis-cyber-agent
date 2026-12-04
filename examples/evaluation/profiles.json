@@ -1,0 +1,5 @@
+[
+  {"name": "mock", "kind": "mock"},
+  {"name": "deepseek", "kind": "real_llm", "env_prefix": "DEEPSEEK", "options": {"token_parameter": "max_tokens", "max_output_tokens": 2048}},
+  {"name": "qwen", "kind": "real_llm", "env_prefix": "QWEN", "options": {"token_parameter": "max_tokens", "max_output_tokens": 2048}}
+]

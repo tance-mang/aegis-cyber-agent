@@ -1,0 +1,75 @@
+{
+  "client_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "baseline": "f6f48d8b5159465aca9988d5b5aee09f4307a37e",
+  "state": "V0.1.1 working tree",
+  "python": "3.13.5",
+  "checks": [
+    {
+      "name": "tests",
+      "command": "C:\\Python\\python.exe -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "fresh-install",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m pip install <repo>",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "fresh-doctor",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m aegis_cyber_agent doctor",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "fresh-help",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m aegis_cyber_agent --help",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "fresh-example",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m aegis_cyber_agent run <repo>\\examples\\crypto\\task.json --output <fresh-install>\\runs",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "generate-suite",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m aegis_cyber_agent suite <fresh-install>\\suite --rounds 2",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "comparison",
+      "command": "<fresh-install>\\venv\\Scripts\\python.exe -m aegis_cyber_agent compare <fresh-install>\\suite --profiles <repo>\\examples\\evaluation\\profiles.json --output <fresh-install>\\runs",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    {
+      "name": "tests-final",
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "expected_exit": 0
+    }
+  ],
+  "real_llm": "not_run: no configured credentials",
+  "logs": "original outputs with local paths anonymized",
+  "protocol_comparison": {
+    "kind": "protocol_stub",
+    "suite_id": "62cb4058b35b404b8484734d62b4eb3c",
+    "metrics": {
+      "tasks": 8,
+      "solved": 8,
+      "success_rate": 1.0,
+      "model_calls": 26,
+      "tool_calls": 18,
+      "tokens": 3198,
+      "usage_estimated": false,
+      "elapsed_time": 3.186479,
+      "cost_usd": null,
+      "diagnosis_counts": {}
+    }
+  }
+}

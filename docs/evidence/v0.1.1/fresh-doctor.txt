@@ -1,0 +1,11 @@
+{
+  "python": "3.13.5",
+  "python_supported": true,
+  "mock_ready": true,
+  "arbitrary_code_execution": "disabled",
+  "model_configured": false,
+  "api_key_present": false,
+  "network_tools": "literal loopback HTTP only",
+  "runtime_dependencies": "Python standard library",
+  "real_model_test": "not performed by doctor"
+}

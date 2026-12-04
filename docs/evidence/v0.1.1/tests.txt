@@ -1,0 +1,65 @@
+test_actual_http (test_agent.AgentTests.test_actual_http) ... ok
+test_approval_gate (test_agent.AgentTests.test_approval_gate) ... ok
+test_benchmark_aggregation (test_agent.AgentTests.test_benchmark_aggregation) ... ok
+test_call_budget (test_agent.AgentTests.test_call_budget) ... ok
+test_cancellation (test_agent.AgentTests.test_cancellation) ... ok
+test_cancellation_while_model_is_running (test_agent.AgentTests.test_cancellation_while_model_is_running) ... ok
+test_cost_cap_unknown_and_known (test_agent.AgentTests.test_cost_cap_unknown_and_known) ... ok
+test_cross_domain_forensics (test_agent.AgentTests.test_cross_domain_forensics) ... ok
+test_entrypoint_discovery_and_explicit_load (test_agent.AgentTests.test_entrypoint_discovery_and_explicit_load) ... ok
+test_failed_task_artifacts (test_agent.AgentTests.test_failed_task_artifacts) ... ok
+test_no_answer_in_model_context (test_agent.AgentTests.test_no_answer_in_model_context) ... ok
+test_output_cannot_be_read_by_tools (test_agent.AgentTests.test_output_cannot_be_read_by_tools) ... ok
+test_permanent_model_failure (test_agent.AgentTests.test_permanent_model_failure) ... ok
+test_randomized_unseen_tasks (test_agent.AgentTests.test_randomized_unseen_tasks) ... ok
+test_redaction_in_all_artifacts (test_agent.AgentTests.test_redaction_in_all_artifacts) ... ok
+test_registry_and_external_example (test_agent.AgentTests.test_registry_and_external_example) ... ok
+test_repeated_actions_stop (test_agent.AgentTests.test_repeated_actions_stop) ... ok
+test_resume_does_not_reset_exhausted_budget (test_agent.AgentTests.test_resume_does_not_reset_exhausted_budget) ... ok
+test_resume_refreshes_sources_and_preserves_budget (test_agent.AgentTests.test_resume_refreshes_sources_and_preserves_budget) ... ok
+test_step_budget (test_agent.AgentTests.test_step_budget) ... ok
+test_task_load_and_verifier_separation (test_agent.AgentTests.test_task_load_and_verifier_separation) ... ok
+test_task_validation_rejects_invalid_types (test_agent.AgentTests.test_task_validation_rejects_invalid_types) ... ok
+test_timeout_is_wall_clock_bounded (test_agent.AgentTests.test_timeout_is_wall_clock_bounded) ... ok
+test_token_reservation_blocks_before_call (test_agent.AgentTests.test_token_reservation_blocks_before_call) ... ok
+test_tool_allowlist (test_agent.AgentTests.test_tool_allowlist) ... ok
+test_tool_call_budget (test_agent.AgentTests.test_tool_call_budget) ... ok
+test_tool_failure_then_replan (test_agent.AgentTests.test_tool_failure_then_replan) ... ok
+test_transient_model_retries_are_limited (test_agent.AgentTests.test_transient_model_retries_are_limited) ... ok
+test_unknown_domain (test_agent.AgentTests.test_unknown_domain) ... ok
+test_wrong_flag_not_solved (test_agent.AgentTests.test_wrong_flag_not_solved) ... ok
+test_bad_tool_arguments (test_agent.ToolTests.test_bad_tool_arguments) ... ok
+test_file_size (test_agent.ToolTests.test_file_size) ... ok
+test_invalid_model_actions (test_agent.ToolTests.test_invalid_model_actions) ... ok
+test_json_credentials_inside_text_are_redacted (test_agent.ToolTests.test_json_credentials_inside_text_are_redacted) ... ok
+test_no_arbitrary_python (test_agent.ToolTests.test_no_arbitrary_python) ... ok
+test_path_traversal (test_agent.ToolTests.test_path_traversal) ... ok
+test_redact_common_credentials (test_agent.ToolTests.test_redact_common_credentials) ... ok
+test_request_limit (test_agent.ToolTests.test_request_limit) ... ok
+test_symlink_escape (test_agent.ToolTests.test_symlink_escape) ... skipped 'symlink creation not permitted on this host'
+test_target_deny_and_allow (test_agent.ToolTests.test_target_deny_and_allow) ... ok
+test_compatible_provider_real_transport_and_tool_loop (test_protocol.ProtocolTests.test_compatible_provider_real_transport_and_tool_loop) ... ok
+test_hardcoded_answer_without_evidence_rejected (test_protocol.ProtocolTests.test_hardcoded_answer_without_evidence_rejected) ... ok
+test_http_error_classification (test_protocol.ProtocolTests.test_http_error_classification) ... ok
+test_invalid_response_stops_cleanly (test_protocol.ProtocolTests.test_invalid_response_stops_cleanly) ... ok
+test_missing_usage_is_estimated_and_legacy_token_parameter (test_protocol.ProtocolTests.test_missing_usage_is_estimated_and_legacy_token_parameter) ... ok
+test_redirect_is_blocked (test_protocol.ProtocolTests.test_redirect_is_blocked) ... ok
+test_schema_fields_match_python_contract (test_protocol.ProtocolTests.test_schema_fields_match_python_contract) ... ok
+test_unsupported_remote_http_endpoint (test_protocol.ProtocolTests.test_unsupported_remote_http_endpoint) ... ok
+test_changed_suite_rejected (test_v011.ReliabilityTests.test_changed_suite_rejected) ... ok
+test_content_blocks_fences_and_missing_total (test_v011.ReliabilityTests.test_content_blocks_fences_and_missing_total) ... ok
+test_diagnostics_for_all_required_failures (test_v011.ReliabilityTests.test_diagnostics_for_all_required_failures) ... ok
+test_invalid_action_replans_and_accounts_for_usage (test_v011.ReliabilityTests.test_invalid_action_replans_and_accounts_for_usage) ... ok
+test_missing_config_is_not_run_not_zero_success (test_v011.ReliabilityTests.test_missing_config_is_not_run_not_zero_success) ... ok
+test_null_empty_nonobject_and_truncated_responses (test_v011.ReliabilityTests.test_null_empty_nonobject_and_truncated_responses) ... ok
+test_profiles_do_not_accept_inline_secrets (test_v011.ReliabilityTests.test_profiles_do_not_accept_inline_secrets) ... ok
+test_protocol_stub_can_solve_unseen_cross_domain (test_v011.ReliabilityTests.test_protocol_stub_can_solve_unseen_cross_domain) ... ok
+test_repeated_resume_retains_all_tool_calls (test_v011.ReliabilityTests.test_repeated_resume_retains_all_tool_calls) ... ok
+test_replanning_has_finite_limit (test_v011.ReliabilityTests.test_replanning_has_finite_limit) ... ok
+test_same_cases_and_failure_retention (test_v011.ReliabilityTests.test_same_cases_and_failure_retention) ... ok
+test_token_and_time_diagnostics (test_v011.ReliabilityTests.test_token_and_time_diagnostics) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 20.649s
+
+OK (skipped=1)

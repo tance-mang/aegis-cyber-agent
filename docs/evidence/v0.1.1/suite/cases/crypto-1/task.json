@@ -1,0 +1,33 @@
+{
+  "task_id": "crypto-1",
+  "description": "Find the flag from the supplied local challenge evidence.",
+  "workspace": "workspace",
+  "category": "auto",
+  "allowed_targets": [],
+  "denied_targets": [],
+  "allowed_tools": [
+    "file_read",
+    "decode",
+    "extract",
+    "calculate",
+    "http_get"
+  ],
+  "approval_required": false,
+  "time_limit": 60,
+  "max_steps": 16,
+  "max_tool_calls": 12,
+  "max_requests": 4,
+  "max_replans": 3,
+  "model_budget": {
+    "max_calls": 16,
+    "max_tokens": 32000
+  },
+  "expected_output_type": "flag",
+  "verification_config": {
+    "sha256": "4252d31384b710f2e607c155283809d20296f0c3f14f930e19c78579180bc1e8"
+  },
+  "inputs": {
+    "text": "ZmxhZ3tiMWQwOWFiODI4MjU4Yjc1Y2IxZGI5M2M3N2U0YjE2MX0=",
+    "encoding": "base64"
+  }
+}

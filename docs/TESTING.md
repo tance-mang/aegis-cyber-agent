@@ -1,5 +1,11 @@
 # 验证记录
 
+## 2026-12-04 V0.1.1
+
+本轮采用独立证据目录，不覆盖下面的 V0.1 记录。详见 [V0.1.1 交付结果](V0.1.1.md) 与 [命令清单](evidence/v0.1.1/manifest.json)。全新 venv 安装、离开源码目录运行示例和 CLI 均成功；同题集 Mock 6/8、协议替身 8/8，DeepSeek/Qwen 缺配置未执行。无真实 LLM 成绩。
+
+新增响应兼容、修正预算、失败类别、缺配置、同题对比、失败保留、题集防改、跨系统换行及多次恢复计数测试。Windows 符号链接创建限制仍单独标注跳过。最终日志：[tests-final.txt](evidence/v0.1.1/tests-final.txt)。
+
 ## 2026-12-03 本地验收
 
 环境：Windows、Python 3.13.5，Asia/Shanghai。基线为 4475f523dd59d632321b20b821dd24815c549369，加本次实施工作区。完整命令、退出码和时间见 [manifest.json](evidence/manifest.json)。所有日志来自真实执行，公开副本仅匿名化本机路径。
