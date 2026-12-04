@@ -29,8 +29,6 @@
 
 OpenAI-compatible 测试使用本地 HTTP 服务替身，真实发送请求并运行工具循环，但没有真实 LLM 推理。Mock Token 为 0；协议替身用量是测试数据，不计入真实模型成绩。
 
-## 未验证与限制
-
 ## GitHub Actions 验收
 
 实现提交 `9e839107cc65b1ae8181a8de9b4b34cd48a9c78d` 的 [main 分支 CI](https://github.com/tance-mang/aegis-cyber-agent/actions/runs/47125747275) 已完成，Ubuntu/Windows × Python 3.11/3.13 四组任务全部成功。每组执行安装、测试、文档链接检查与两轮随机 benchmark。状态快照见 [github-actions.json](evidence/github-actions.json)。
