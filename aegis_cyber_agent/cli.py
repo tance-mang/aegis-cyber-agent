@@ -12,11 +12,13 @@ from .models import MockProvider, OpenAICompatibleProvider
 from .domains import builtin_domains
 from .benchmarks import benchmark, make_task, local_server
 from .evaluation import generate_suite, compare_suite
+from .research import cli as research_cli
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="aegis-cyber-agent", description="Aegis Cyber Agent — bounded local security tasks")
-    parser.add_argument("--version", action="version", version="0.1.1")
+    parser.add_argument("--version", action="version", version="0.2.0a1")
     sub = parser.add_subparsers(dest="command", required=True)
+    research_cli.add_parser(sub)
     sub.add_parser("doctor", help="Inspect configuration without calling a model")
     sub.add_parser("domains", help="List built-in and discoverable plugins")
     suite = sub.add_parser("suite", help="Generate an immutable random comparison suite")
@@ -55,7 +57,9 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "suite":
+        if args.command == "research":
+            result = research_cli.run(args)
+        elif args.command == "suite":
             result = generate_suite(args.directory, args.rounds)
         elif args.command == "compare":
             result = compare_suite(args.suite, json.loads(Path(args.profiles).read_text(encoding="utf-8")), args.output)

@@ -46,7 +46,7 @@ def validate_action(action):
 class MockProvider:
     """Deterministic fixture solver. It does not reason or read verification data."""
     name = "mock"
-    model = "deterministic-v1"
+    model = "deterministic-v2-hex"
     price_per_million = 0.0
     max_output_tokens = 0
     secrets = ()
@@ -78,6 +78,8 @@ class MockProvider:
                     action = {"type": "tool", "tool": "decode", "arguments": {"text": data[0], "encoding": "base64"}}
                 elif "payload=" in text:
                     action = {"type": "tool", "tool": "extract", "arguments": {"text": text, "kind": "payload"}}
+                elif isinstance(data, str) and re.fullmatch(r"(?:[0-9a-fA-F]{2}){2,4096}", data.strip()):
+                    action = {"type": "tool", "tool": "decode", "arguments": {"text": data.strip(), "encoding": "hex"}}
                 else:
                     action = {"type": "stop", "reason": "No recognized fixture clue"}
         action["plan"] = "Deterministic demonstration: act on the latest observation"

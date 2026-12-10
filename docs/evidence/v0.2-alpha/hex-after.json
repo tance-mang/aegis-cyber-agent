@@ -1,0 +1,26 @@
+{
+  "suite_id": "62cb4058b35b404b8484734d62b4eb3c",
+  "case_fingerprints": {
+    "crypto-0": "5e6662ef8ed2de74c17896b474ff5e108957512563f28e8ef7dbf59a94b13cd3",
+    "web-0": "1b75c35d49dc5cb7df7b50bca03630b27df9432a5903395e7a714bc5957eff25",
+    "forensics-0": "bf8617d142a225ff0a06fd32e62697689f9bc5d1a6ab406214d5bfdec1275c8e",
+    "cross_domain-0": "1678789ce05498888e0ee0eddf9215b33a33f95091b6c29bc495451a35f6135b",
+    "crypto-1": "853cb0eacea58567073bd486744fed69f2f4138e9b4914709746955d11eeca42",
+    "web-1": "53b4b6b0d9ddf9ebd374c9b3de1c71423eb227e631dccb8931e826469ff0244b",
+    "forensics-1": "101a44ba1f3ec6ddfb15a943323e51ddd49897375389a8ea72e718c3a8faed4e",
+    "cross_domain-1": "2693061dffcb0fa06a5e96bce323cfba96bbbfd59190f2df54a531cd51eefde8"
+  },
+  "metrics": {
+    "tasks": 8,
+    "solved": 8,
+    "success_rate": 1.0,
+    "model_calls": 26,
+    "tool_calls": 18,
+    "tokens": 0,
+    "usage_estimated": false,
+    "elapsed_time": 9.193297,
+    "cost_usd": 0.0,
+    "diagnosis_counts": {}
+  },
+  "real_llm": "not_run; operator decision"
+}

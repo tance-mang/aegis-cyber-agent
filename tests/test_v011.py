@@ -95,11 +95,14 @@ class ReliabilityTests(unittest.TestCase):
         report = compare_suite(self.root / "suite", [{"name": "a", "kind": "mock"}, {"name": "b", "kind": "mock"}], self.root / "runs")
         a, b = report["profiles"]["a"], report["profiles"]["b"]
         self.assertEqual(len(manifest["cases"]), 8)
-        self.assertEqual(a["metrics"]["solved"], 6)
-        self.assertEqual(len(a["failures"]), 2)
+        self.assertEqual(a["metrics"]["solved"], 8)
+        self.assertEqual(len(a["failures"]), 0)
         self.assertEqual([r["result"] for r in a["results"]], [r["result"] for r in b["results"]])
-        self.assertEqual(a["metrics"]["success_rate"], .75)
-        for item in a["failures"]:
+        self.assertEqual(a["metrics"]["success_rate"], 1)
+        with patch("aegis_cyber_agent.evaluation.configured_provider", return_value=Scripted([{"type": "stop", "reason": "controlled failure"}] * 8)):
+            failed = compare_suite(self.root / "suite", [{"name": "failure", "kind": "mock"}], self.root / "runs")
+        self.assertEqual(len(failed["profiles"]["failure"]["failures"]), 8)
+        for item in failed["profiles"]["failure"]["failures"]:
             self.assertTrue(Path(item["artifacts"]["trace.jsonl"]).exists())
 
     def test_changed_suite_rejected(self):

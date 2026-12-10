@@ -42,9 +42,19 @@ def make_task(root, category="crypto", *, task_id=None):
     return task
 
 @contextmanager
-def local_server(body, port=0):
+def local_server(body, port=0, *, responder=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if responder is not None:
+                status, content, headers = responder(self.path)
+                data = content.encode("utf-8")
+                self.send_response(status)
+                for key, value in headers.items():
+                    self.send_header(key, value)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             if self.path != "/challenge":
                 self.send_error(404)
                 return

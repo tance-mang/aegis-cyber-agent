@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 from dataclasses import dataclass
+from .recording import redact
 
 class PolicyError(Exception):
     pass
@@ -104,7 +105,7 @@ def http_get(args, context):
         data = response.read(32769)
         if len(data) > 32768:
             raise ValueError("HTTP response exceeds 32KiB")
-        return {"status": response.status, "body": data.decode("utf-8", errors="replace")}
+        return {"status": response.status, "headers": redact(dict(response.getheaders())), "body": data.decode("utf-8", errors="replace")}
     finally:
         connection.close()
 

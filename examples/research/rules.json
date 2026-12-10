@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "project": "EXAMPLE ONLY",
+  "source": {
+    "url": "https://example.test/rules",
+    "reviewed_at": "2025-01-01",
+    "expires_at": "2025-12-31"
+  },
+  "allowed_targets": [
+    "https://example.test"
+  ],
+  "denied_targets": [],
+  "excluded_types": [],
+  "accepted_types": [
+    "cwe-79"
+  ],
+  "reward_restrictions": [
+    "Example only; no reward"
+  ]
+}

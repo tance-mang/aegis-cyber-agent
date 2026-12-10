@@ -5,7 +5,7 @@
 
 Aegis Cyber Agent 面向 CTF、授权漏洞研究、安全分析及 AI 攻防评测。当前 V0.1 实现本地任务执行与评测基础：模型提出结构化行动，程序检查权限和预算、执行工具，再把观察交回模型，最终由独立验证器判断结果。
 
-**当前版本：** 0.1.1，开发阶段，未发布正式 Release。
+**当前版本：** V0.2-alpha（包版本 0.2.0a1），开发阶段，未发布正式 Release。
 
 **运行环境：** Python 3.11+，运行时仅使用标准库。
 
@@ -16,6 +16,16 @@ Aegis Cyber Agent 面向 CTF、授权漏洞研究、安全分析及 AI 攻防评
 ## 适合谁
 
 适合想搭建自己安全 Agent 的开发者、CTF 参与者和授权研究者。从可复现的小任务开始，观察工具选择、失败反馈、预算和验证结果，再逐步扩展专业能力。目前支持编码题、回环 HTTP 响应分析与离线日志题；漏洞发现、Pwn、Reverse、AI 对战和竞赛协议仍在路线图中。
+
+## 离线漏洞研究
+
+无需 API Key 或 Docker：
+
+```bash
+python -m aegis_cyber_agent research demo --output runs
+```
+
+已支持扫描结果导入、Finding 去重与状态管理、本地漏洞/修复对照、证据关联、项目规则预检查和 Markdown/JSON 报告。验证仅覆盖内置 HTML 靶场，不代表外部目标已验证；真实 LLM 仍为 `not_run`。详见 [使用说明](docs/RESEARCH.md)。
 
 ## 快速开始
 

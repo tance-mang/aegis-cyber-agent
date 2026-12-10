@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finding",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "fingerprint",
+    "title",
+    "target",
+    "vulnerability_type",
+    "detector",
+    "status",
+    "scanner_severity",
+    "assessed_severity",
+    "description",
+    "validation_scope",
+    "related_to"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string"
+    },
+    "fingerprint": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "vulnerability_type": {
+      "type": "string"
+    },
+    "detector": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "suspected",
+        "validated",
+        "inconclusive",
+        "false_positive",
+        "blocked"
+      ]
+    },
+    "scanner_severity": {
+      "type": "string"
+    },
+    "assessed_severity": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "validation_scope": {
+      "type": "string"
+    },
+    "related_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
